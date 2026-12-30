@@ -1,0 +1,10 @@
+node_modules/
+ios/App/Pods/
+android/.gradle/
+android/app/build/
+*.keystore
+*.jks
+__pycache__/
+test-shots/
+ios/
+android/

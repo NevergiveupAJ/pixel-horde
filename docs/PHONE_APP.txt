@@ -1,0 +1,62 @@
+PIXEL HORDE - turning the game into an iPhone and Android app
+=============================================================
+
+WHAT'S IN THIS FOLDER
+  www/                  the whole game: index.html plus the js folder (works offline)
+  assets/               app icon + splash screen (already made)
+  package.json          the app setup
+  capacitor.config.json app name and app ID
+
+WHAT YOU NEED
+  iPhone:  a Mac with Xcode 26 or newer (free, Mac App Store)
+  Android: Android Studio "Otter" (2025.2.1) or newer (free)
+  Both:    Node.js 22 or newer - get the "LTS" version from nodejs.org
+  To publish: Apple Developer Program ($99/year), Google Play Console
+              (you already have the "AJ plays" account)
+
+STEP 1 - Open a terminal in this folder
+  Mac: right-click the pixel-horde folder > New Terminal at Folder
+  Windows: open the folder, click the address bar, type cmd, press Enter
+
+STEP 2 - Install (once)
+  npm install
+
+STEP 3 - Make the phone projects (once)
+  npx cap add ios          (Mac only)
+  npx cap add android
+  npm run assets           (puts the icon + splash into both apps)
+
+STEP 4 - Run it on your phone
+  iPhone:  npm run ios
+           Xcode opens. Click "App" on the left > Signing & Capabilities >
+           pick your Apple ID under Team. Plug in your iPhone, pick it at
+           the top, press the Play button.
+  Android: npm run android
+           Android Studio opens. Turn on USB debugging on the phone,
+           plug it in, pick it at the top, press the green Play button.
+
+OPTIONAL - Lock to portrait (the game also works sideways)
+  iPhone:  Xcode > App > General > Deployment Info > tick only Portrait
+  Android: android/app/src/main/AndroidManifest.xml - inside the <activity>
+           tag add:  android:screenOrientation="portrait"
+
+BEFORE YOU PUBLISH
+  The app ID is com.ajplays.pixelhorde (in capacitor.config.json).
+  Change it now if you want a different one - it can't change after
+  the app is in the stores. If you change it after Step 3, delete the
+  ios and android folders and redo Step 3.
+
+PUBLISH
+  iPhone:  Xcode > set device to "Any iOS Device" > Product > Archive >
+           Distribute App > App Store Connect. Then finish the listing in
+           App Store Connect and Submit for Review.
+  Android: Android Studio > Build > Generate Signed App Bundle > make a
+           new key (SAVE the key file + password - you need them for every
+           update) > upload the .aab in Play Console.
+
+UPDATING THE GAME LATER
+  Replace the www folder with the new one, then run
+  npm run ios   or   npm run android
+
+NOTE: the online leaderboard only works on the claude.ai link. In the phone
+app the game still saves your own best score, coins and progress.

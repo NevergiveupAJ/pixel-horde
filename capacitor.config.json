@@ -1,0 +1,12 @@
+{
+  "appId": "com.ajplays.pixelhorde",
+  "appName": "Pixel Horde",
+  "webDir": "www",
+  "backgroundColor": "#0d0b14",
+  "ios": {
+    "contentInset": "never"
+  },
+  "android": {
+    "backgroundColor": "#0d0b14"
+  }
+}

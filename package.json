@@ -1,0 +1,22 @@
+{
+  "name": "pixel-horde",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Pixel Horde - pixel art zombie survival game for iPhone and Android",
+  "scripts": {
+    "assets": "capacitor-assets generate",
+    "ios": "cap sync ios && cap open ios",
+    "android": "cap sync android && cap open android",
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}
